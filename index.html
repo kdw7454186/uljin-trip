@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>울진 2박 3일 여행 플래너</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌊 울진 2박 3일 여행 플래너</h1>
+      <p class="subtitle">계획대로 체크하며 즐기는 동선 가이드</p>
+      <div class="progress-box">
+        <div class="progress-text">
+          <span>전체 진행률</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 선택 경유지 옵션 -->
+    <section class="option-card">
+      <h3>🚗 선택 경유지 추가 (울진 위주)</h3>
+      <div class="option-buttons">
+        <button type="button" class="option-btn active" data-option="none">울진만 집중</button>
+        <button type="button" class="option-btn" data-option="yeongdeok">+ 영덕 (강구항)</button>
+        <button type="button" class="option-btn" data-option="samcheok">+ 삼척 (장호항)</button>
+      </div>
+      <p id="option-desc" class="option-desc">남부(후포) → 중부(성류굴·망양정) → 북부(죽변·덕구온천) 코스</p>
+    </section>
+
+    <!-- Day 탭 -->
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-day="1">Day 1</button>
+      <button type="button" class="tab-btn" data-day="2">Day 2</button>
+      <button type="button" class="tab-btn" data-day="3">Day 3</button>
+      <button type="button" class="tab-btn" data-day="checklist">준비물 & 메모</button>
+    </nav>
+
+    <!-- 메인 일정 영역 -->
+    <main id="schedule-section">
+      <div id="schedule-list" class="schedule-list"></div>
+
+      <!-- 일정 추가 폼 -->
+      <form id="add-form" class="add-form">
+        <h3>+ 일정 직접 추가</h3>
+        <div class="form-row">
+          <input type="text" id="input-time" placeholder="시간 (예: 14:30)" required />
+          <input type="text" id="input-place" placeholder="장소명 (예: 카페, 식당)" required />
+        </div>
+        <input type="text" id="input-note" placeholder="메모 (주차, 예약, 메뉴 등)" />
+        <button type="submit" class="btn-primary">일정 추가하기</button>
+      </form>
+    </main>
+
+    <!-- 준비물 & 메모 영역 -->
+    <section id="extra-section" class="hidden">
+      <div class="card">
+        <h3>🎒 여행 준비물 체크</h3>
+        <div id="packing-list" class="packing-list"></div>
+        <form id="packing-form" class="inline-form">
+          <input type="text" id="packing-input" placeholder="준비물 추가..." required />
+          <button type="submit" class="btn-primary">추가</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>📝 자유 메모</h3>
+        <textarea id="free-memo" rows="6" placeholder="숙소 주소, 예약 번호, 맛집 리스트 등을 적어두세요. (자동 저장됩니다)"></textarea>
+      </div>
+    </section>
+
+    <footer>
+      <button type="button" id="reset-btn" class="btn-reset">기본 일정으로 초기화</button>
+      <p>모든 체크 상태와 추가한 일정은 브라우저에 자동 저장됩니다.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
